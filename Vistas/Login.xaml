@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examens4JCZ.Vistas.Login"
+             Title="Login">
+    <ScrollView>
+    <VerticalStackLayout 
+          Spacing="20"
+          Padding="25">
+        <Image 
+          Source="israellog.jpg" 
+          Aspect="AspectFit" 
+          WidthRequest="100"/>
+        <Label 
+        Text="SISTEMA VENTAS UPS "
+        TextColor="Red"
+        FontSize="20"    
+        VerticalOptions="Center" 
+        HorizontalOptions="Center"/>
+        
+        <Grid RowSpacing="10"
+           ColumnSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Text=" USUARIO"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                FontSize="18"
+                Grid.Row="0"
+                Grid.Column="0"/>
+            <Entry x:Name="txtUsaurio"
+                Placeholder="Ingrese su usuario"
+                Grid.Row="0"
+                Grid.Column="1"/>
+            <Label Text=" CONTRASEÑA"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                FontSize="18"
+                Grid.Row="1"
+                Grid.Column="0"/>
+            <Entry x:Name="txtContrasena"
+                Placeholder="Ingrese su contraseña"
+                IsPassword="True"
+                Grid.Row="1"
+               Grid.Column="1"/>
+            <Button x:Name="btnIniciar"
+               
+                Text="Iniciar Sesión"
+                Clicked="btnIniciar_Clicked"
+                Grid.Row="2"
+                Grid.Column="0"/>
+            
+         </Grid>
+        <Button x:Name="btnAcerca"
+            Style="{StaticResource GlobalBoton}"
+            Text="Acerca de"
+           Clicked="btnAcerca_Clicked"/>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

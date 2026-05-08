@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examens4JCZ.Vistas.Registro"
+             Title="Registro">
+    <VerticalStackLayout
+         Spacing="20"
+          Padding="25">
+        <Label x:Name="lblUsuarioConectado"
+                   FontAttributes="Bold"
+                   FontSize="12"
+                   TextColor="Purple"
+                   HorizontalOptions="End"/>
+        <Label 
+            Text="REGISTRO"
+            TextColor="Blue"
+            FontSize="24"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Grid RowSpacing="10" ColumnSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Text="Nombre"
+                   Grid.Row="0"
+                   Grid.Column="0"
+                   Style="{StaticResource EstiloLabel}"/>
+            <Label Text="Apellido"
+                   Grid.Row="0" Grid.Column="1"
+                   Style="{StaticResource EstiloLabel}"/>
+            <Label Text="Voltiamperio VA"
+                   Grid.Row="0" Grid.Column="2"
+                   Style="{StaticResource EstiloLabel}"/>
+            <Entry x:Name="txtNombre"
+                   Placeholder="Ingresar Nombre"
+                   Grid.Row="1" Grid.Column="0"/>
+            <Entry x:Name="txtApellido"
+                   Placeholder="Ingresar Apellido"
+                   Grid.Row="1"
+                   Grid.Column="1"/>
+            <Picker x:Name="pkrVA"
+                    Title="Seleccionar Voltiamperios"
+                    Grid.Row="1" Grid.Column="2">
+               <Picker.Items>
+                    <x:String>500</x:String>
+                    <x:String>750</x:String>
+                    <x:String>1000</x:String>
+                </Picker.Items>
+            </Picker>
+        </Grid>
+        <Grid RowSpacing="12" ColumnSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Text="Fecha"
+                       Grid.Row="0" Grid.Column="0"
+                       VerticalOptions="Center"/>
+            <DatePicker x:Name="dtpFecha"
+                            Grid.Row="0" Grid.Column="1"
+                            Format="dd/MM/yyyy"/>
+            <Label Text="Ciudad"
+                       Grid.Row="1" Grid.Column="0"
+                       VerticalOptions="Center"/>
+            <Picker x:Name="pkrCiudad"
+                        Title="Seleccionar ciudad"
+                        Grid.Row="1" Grid.Column="1">
+                <Picker.Items>
+                    <x:String>Quito</x:String>
+                    <x:String>Guayaquil</x:String>
+                    <x:String>Cuenca</x:String>
+                    <x:String>Ambato</x:String>
+                 </Picker.Items>
+            </Picker>
+            <Label Text="Monto Inicial"
+                       Grid.Row="2" Grid.Column="0"
+                       Style="{StaticResource EstiloLabel}"
+                       VerticalOptions="Center"/>
+            <Entry x:Name="txtMontoInicial"
+                       Text="45"
+                       IsReadOnly="True"
+                       Grid.Row="2" Grid.Column="1"/>
+            <Button x:Name="btnCalcular"
+                        Text="Calcular Pago mensual"
+                        Style="{StaticResource GlobalBoton}"
+                        Clicked="btnCalcular_Clicked"
+                        Grid.Row="3" Grid.Column="0"/>
+            <Entry x:Name="txtCuotaMensual"
+                       Placeholder="Cuota mensual:"
+                       IsReadOnly="True"
+                       BackgroundColor="White"
+                       Grid.Row="3" Grid.Column="1"/>
+        </Grid>
+        <Button x:Name="btnVerResumen"
+                    Text="Ver Resumen"
+                    Style="{StaticResource GlobalBoton}"
+                    Clicked="btnVerResumen_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
